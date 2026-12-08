@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Selection - UnoViewer</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #efeee9;
+            background-image: 
+                radial-gradient(at 15% 20%, rgba(203, 206, 152, 0.42) 0px, transparent 50%),
+                radial-gradient(at 85% 20%, rgba(190, 211, 224, 0.45) 0px, transparent 50%),
+                radial-gradient(at 20% 85%, rgba(226, 204, 168, 0.4) 0px, transparent 50%),
+                radial-gradient(at 85% 80%, rgba(235, 184, 184, 0.35) 0px, transparent 50%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .main-container {
+            width: 90%;
+            max-width: 680px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo-container {
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .logo-title {
+            font-size: 1.65rem;
+            font-weight: 800;
+            letter-spacing: -0.6px;
+            display: inline-block;
+            cursor: pointer;
+            background: linear-gradient(90deg, #133b66 0%, #2c82c9 50%, #133b66 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 2px 6px rgba(26, 75, 132, 0.15));
+            animation: textShimmer 3.5s linear infinite;
+            transition: transform 0.25s ease;
+        }
+
+        .logo-title span {
+            background: linear-gradient(90deg, #e67e22 0%, #f1c40f 50%, #e67e22 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: textShimmer 3.5s linear infinite;
+        }
+
+        .logo-title:hover { transform: scale(1.05); }
+
+        @keyframes textShimmer {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        .logo-subtitle {
+            font-size: 0.62rem;
+            color: #9a8d7a;
+            letter-spacing: 0.5px;
+            margin-top: 2px;
+        }
+
+        .selection-box {
+            background: rgba(252, 252, 250, 0.94);
+            backdrop-filter: blur(10px);
+            padding: 42px 40px;
+            border-radius: 14px;
+            box-shadow: 0 12px 35px rgba(28, 30, 33, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            text-align: center;
+        }
+
+        .selection-box h2 {
+            color: #173b5e;
+            font-size: 21px;
+            font-weight: 700;
+            margin-bottom: 30px;
+        }
+
+        .product-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .product-card {
+            background: #f4f4f1;
+            border: 1px solid #e2e2dd;
+            border-radius: 10px;
+            padding: 12px;
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(28, 30, 33, 0.04);
+            transition: all 0.25s ease;
+            text-decoration: none;
+            color: #222222;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            background: #ffffff;
+            box-shadow: 0 8px 20px rgba(28, 30, 33, 0.09);
+            border-color: #173b5e;
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 6px;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .product-card h3 {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 28px;
+            color: #5a5d60;
+            font-size: 14px;
+            text-decoration: underline;
+            transition: color 0.2s ease;
+        }
+
+        .back-link:hover {
+            color: #173b5e;
+        }
+
+        @media (max-width: 550px) {
+            .selection-box {
+                padding: 30px 18px;
+            }
+
+            .product-container {
+                grid-template-columns: 1fr;
+            }
+
+            .product-card img {
+                height: 180px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="main-container">
+
+        <div class="logo-container">
+            <div class="logo-title"><span>Uno</span>Viewer</div>
+            <div class="logo-subtitle">Interactive Technical Experience</div>
+        </div>
+
+        <div class="selection-box">
+
+            <h2>Product Selection</h2>
+
+            <div class="product-container">
+
+                <a href="index.html"
+                   class="product-card"
+                   onclick="selectProduct('Orenda Engine')">
+
+                    <img src="image/img1.jfif"
+                         alt="Orenda Engine">
+
+                    <h3>Orenda Engine</h3>
+                </a>
+
+                <a href="index.html"
+                   class="product-card"
+                   onclick="selectProduct('Turbo Engine')">
+
+                    <img src="image/img2.jfif"
+                         alt="Turbo Engine">
+
+                    <h3>Turbo Engine</h3>
+                </a>
+
+            </div>
+
+            <a href="login.html" class="back-link">
+                &larr; Back to Login
+            </a>
+
+        </div>
+
+    </div>
+
+    <script>
+        function selectProduct(productName) {
+            sessionStorage.setItem("selectedProduct", productName);
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--Arbortext, Inc., 1988-2026, v.4002-->
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN"
+ "topic.dtd">
+<?Pub Inc?>
+<topic id="water_pump" xml:lang="en">
+<title>Water Pump IETM</title>
+<body>
+<section><title>1. Introduction</title><p>This manual provides technical
+information  <?Pub _newline?>about the water pump.</p></section>
+<section><title>2. Specifications</title><p>Type: Centrifugal Water
+Pump</p><p>Power: 1 HP</p><p>Voltage: 230 V</p></section>
+<section><title>3. Maintenance</title><ol>
+<li>Switch off the power supply.</li>
+<li>Inspect the pump body.</li>
+<li>Check the electrical connections.</li>
+<li>Check for water leakage.<xref format="mp4"
+href="videos/17188145_3840_2160_50fps.mp4" scope="external"> video</xref
+></li>
+</ol></section>
+<section><title>4. Troubleshooting</title><p>Problem: Pump is not
+starting.</p><p>Check the power supply and electrical connections. <xref
+format="png" href="fig.png" scope="external">Fig1.</xref><xref
+format="png" href="fig1.png" scope="external">Fig2.</xref></p><?Pub
+Caret 59?></section>
+</body>
+</topic>

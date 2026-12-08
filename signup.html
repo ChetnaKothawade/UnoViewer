@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Sign Up</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #efeee9;
+      background-image: 
+        radial-gradient(at 15% 20%, rgba(203, 206, 152, 0.42) 0px, transparent 50%),
+        radial-gradient(at 85% 20%, rgba(190, 211, 224, 0.45) 0px, transparent 50%),
+        radial-gradient(at 20% 85%, rgba(226, 204, 168, 0.4) 0px, transparent 50%),
+        radial-gradient(at 85% 80%, rgba(235, 184, 184, 0.35) 0px, transparent 50%);
+      padding: 1rem;
+    }
+
+    .signup-card {
+      background-color: rgba(252, 252, 250, 0.94);
+      backdrop-filter: blur(10px);
+      width: 100%;
+      max-width: 360px;
+      padding: 1.25rem 1.65rem;
+      border-radius: 14px;
+      box-shadow: 0 12px 35px rgba(28, 30, 33, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+    }
+
+    .logo-container {
+      text-align: center;
+      margin-bottom: 0.45rem;
+    }
+
+    .logo-title {
+      font-size: 1.85rem;
+      font-weight: 800;
+      letter-spacing: -0.6px;
+      display: inline-block;
+      cursor: pointer;
+      background: linear-gradient(90deg, #133b66 0%, #2c82c9 50%, #133b66 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 6px rgba(26, 75, 132, 0.15));
+      animation: textShimmer 3.5s linear infinite;
+      transition: transform 0.25s ease;
+    }
+
+    .logo-title span {
+      background: linear-gradient(90deg, #e67e22 0%, #f1c40f 50%, #e67e22 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: textShimmer 3.5s linear infinite;
+    }
+
+    .logo-title:hover {
+      transform: scale(1.05);
+    }
+
+    @keyframes textShimmer {
+      0% {
+        background-position: 0% center;
+      }
+      100% {
+        background-position: 200% center;
+      }
+    }
+
+    .logo-subtitle {
+      font-size: 0.58rem;
+      color: #9a8d7a;
+      letter-spacing: 0.4px;
+    }
+
+    .signup-card h2 {
+      text-align: center;
+      font-size: 1.08rem;
+      color: #222222;
+      font-weight: 700;
+      margin-bottom: 0.7rem;
+    }
+
+    .form-group {
+      margin-bottom: 0.52rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #333333;
+      margin-bottom: 0.2rem;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 0.42rem 0.68rem;
+      border: 1px solid #e2e2dd;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      color: #333333;
+      background-color: #f4f4f1;
+      transition: all 0.2s ease;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: #173b5e;
+      background-color: #ffffff;
+      box-shadow: 0 0 0 2px rgba(23, 59, 94, 0.1);
+    }
+
+    .error-msg {
+      color: #e74c3c;
+      font-size: 0.72rem;
+      margin-bottom: 0.4rem;
+      text-align: center;
+      display: none;
+    }
+
+    .btn-signup {
+      width: 100%;
+      padding: 0.55rem;
+      margin-top: 0.3rem;
+      background: #173b5e;
+      color: #ffffff;
+      border: none;
+      border-radius: 7px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-signup:hover {
+      box-shadow: 0 5px 14px rgba(23, 59, 94, 0.22);
+      transform: translateY(-1px);
+    }
+
+    .login-link {
+      text-align: center;
+      margin-top: 0.65rem;
+      font-size: 0.76rem;
+      color: #666666;
+    }
+
+    .login-link a {
+      color: #2c82c9;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .login-link a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="signup-card">
+    <div class="logo-container">
+      <div class="logo-title"><span>Uno</span>Viewer</div>
+      <div class="logo-subtitle">Interactive Technical Experience</div>
+    </div>
+
+    <h2>Create Account</h2>
+
+    <form id="signupForm">
+      <div class="form-group">
+        <label for="userid">User ID</label>
+        <input type="text" id="userid" name="userid" placeholder="Choose a User ID" required>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" placeholder="Enter your email" required>
+      </div>
+
+      <div class="form-group">
+        <label for="role">Select Role</label>
+        <select id="role" name="role" required>
+          <option value="viewer">Viewer</option>
+          <option value="author">Author</option>
+          <option value="admin">Administrator</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="Create a password" required>
+      </div>
+
+      <div class="form-group">
+        <label for="confirmPassword">Confirm Password</label>
+        <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Re-enter password" required>
+      </div>
+
+      <div class="error-msg" id="passwordError">
+        Passwords do not match.
+      </div>
+
+      <button type="submit" class="btn-signup">Sign Up</button>
+    </form>
+
+    <div class="login-link">
+      Already have an account?
+      <a href="login.html">Back to Login</a>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('signupForm');
+    const password = document.getElementById('password');
+    const confirmPassword = document.getElementById('confirmPassword');
+    const errorMsg = document.getElementById('passwordError');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const userid = document.getElementById('userid').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const role = document.getElementById('role').value;
+
+      if (password.value !== confirmPassword.value) {
+        errorMsg.style.display = 'block';
+        confirmPassword.style.borderColor = '#e74c3c';
+        return;
+      }
+
+      errorMsg.style.display = 'none';
+
+      const users = JSON.parse(localStorage.getItem("unoViewerUsers")) || [];
+
+      if (users.some(user => user.userid === userid)) {
+        alert("User ID already exists. Please choose another User ID.");
+        return;
+      }
+
+      const newUser = {
+        userid: userid,
+        email: email,
+        role: role,
+        password: password.value
+      };
+
+      users.push(newUser);
+      localStorage.setItem("unoViewerUsers", JSON.stringify(users));
+
+      alert("Signup successful! Please login.");
+
+      window.location.href = "login.html";
+    });
+  </script>
+
+</body>
+</html>
