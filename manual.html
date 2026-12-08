@@ -686,11 +686,11 @@ function toggleMenu() {
         img.style.display = "none";
 
         video.src = "videos/" + fileName;  
-        video.muted = false;
+        // video.muted = false;
         video.style.display = "block";
         title.textContent = link.textContent.trim() || "Video Viewer";
         panel.style.display = "flex";
-        video.load();
+        // video.load();
         video.play();
     }
 });
