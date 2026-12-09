@@ -1,0 +1,595 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--Arbortext, Inc., 1988-2026, v.4002-->
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN"
+ "concept.dtd">
+<?Pub UDT template _font?>
+<?Pub Inc?>
+<concept id="RESTRICTIONONUSEDUPLICATIONORDISCLO-CB014CCA" xml:lang="en">
+<title>RESTRICTION ON USE, DUPLICATION OR DISCLOSURE OF PROPRIETARY
+INFORMATION</title>
+<shortdesc>This document contains proprietary information, which is
+the sole property of the company submitting the document. The document
+is submitted to the recipient for his use only. By receiving this
+document, the recipient undertakes not to duplicate the document or
+to disclose in part of, or the whole of, any of the information contained
+herein to any third party without receiving beforehand, written permission
+from submitting company</shortdesc>
+<prolog>
+<metadata><keywords><indexterm></indexterm></keywords></metadata>
+</prolog>
+<conbody>
+<p>THIS DOCUMENT IS APPLICABLE FOR XXXXX M/s xxxxxx CLASS OF SHIPS</p>
+<conbodydiv>
+<section><b>FOREWORD</b><div><div>Every care has been taken in the
+preparation of this document. The technical content has been authenticated.
+However, the reader is requested to communicate by E-mail/ Letter/
+Telephone/ Fax to Larsen &amp; Toubro Limited, if any error is observed
+or there are any suggestions to improve this document.</div></div
+><div><term>E-mail Address : xxxx@lloyds.com</term></div><div><term
+>Postal Address : Head, Documentation &amp; Training,</term></div
+><div><term>xxxxxxx.</term></div><div><term>xxxxxxxx,</term></div
+><div><term>xxxxxxxx.</term></div><div><term>Mumbai - xxxxxx</term
+></div><div><term>Telephone No. : 022 - xxxxxxxxx</term></div><div
+><term>Fax No. : 022 - xxxxxxx</term></div><div><term>022 - xxxxxx</term
+></div></section>
+</conbodydiv>
+<conbodydiv>
+<example><table>
+<desc>RECORD OF CHANGES</desc>
+<tgroup cols="4"><colspec colname="col1"/><colspec colname="col2"/>
+<colspec colname="col3"/><colspec colname="col4"/>
+<tbody>
+<row>
+<entry><text>Change Notice No.</text></entry>
+<entry><text>Authority</text></entry>
+<entry><text>Incorporated by ‘Name &amp; Rank’ in Block Letters</text
+></entry>
+<entry><text>Initials with Date</text></entry>
+</row>
+<row>
+<entry><apiname>(1)</apiname></entry>
+<entry><apiname>(2)</apiname></entry>
+<entry><apiname>(3)</apiname></entry>
+<entry><apiname>(4)</apiname></entry>
+</row>
+<row>
+<entry></entry>
+<entry></entry>
+<entry></entry>
+<entry></entry>
+</row>
+<row>
+<entry></entry>
+<entry></entry>
+<entry></entry>
+<entry></entry>
+</row>
+<row>
+<entry></entry>
+<entry></entry>
+<entry></entry>
+<entry></entry>
+</row>
+<row>
+<entry></entry>
+<entry></entry>
+<entry></entry>
+<entry></entry>
+</row>
+<row>
+<entry></entry>
+<entry></entry>
+<entry></entry>
+<entry></entry>
+</row>
+<row>
+<entry></entry>
+<entry></entry>
+<entry></entry>
+<entry></entry>
+</row>
+<row>
+<entry></entry>
+<entry></entry>
+<entry></entry>
+<entry></entry>
+</row>
+<row>
+<entry></entry>
+<entry></entry>
+<entry></entry>
+<entry></entry>
+</row>
+<row>
+<entry></entry>
+<entry></entry>
+<entry></entry>
+<entry></entry>
+</row>
+<row>
+<entry></entry>
+<entry></entry>
+<entry></entry>
+<entry></entry>
+</row>
+<row>
+<entry></entry>
+<entry></entry>
+<entry></entry>
+<entry></entry>
+</row>
+<row>
+<entry></entry>
+<entry></entry>
+<entry></entry>
+<entry></entry>
+</row>
+<row>
+<entry></entry>
+<entry></entry>
+<entry></entry>
+<entry></entry>
+</row>
+<row>
+<entry></entry>
+<entry></entry>
+<entry></entry>
+<entry></entry>
+</row>
+<row>
+<entry></entry>
+<entry></entry>
+<entry></entry>
+<entry></entry>
+</row>
+<row>
+<entry></entry>
+<entry></entry>
+<entry></entry>
+<entry></entry>
+</row>
+<row>
+<entry></entry>
+<entry></entry>
+<entry></entry>
+<entry></entry>
+</row>
+<row>
+<entry></entry>
+<entry></entry>
+<entry></entry>
+<entry></entry>
+</row>
+<row>
+<entry></entry>
+<entry></entry>
+<entry></entry>
+<entry></entry>
+</row>
+<row>
+<entry></entry>
+<entry></entry>
+<entry></entry>
+<entry></entry>
+</row>
+<row>
+<entry></entry>
+<entry></entry>
+<entry></entry>
+<entry></entry>
+</row>
+<row>
+<entry></entry>
+<entry></entry>
+<entry></entry>
+<entry></entry>
+</row>
+</tbody>
+</tgroup>
+</table></example>
+</conbodydiv>
+<conbodydiv>
+<section><b>ASSOCIATED HANDBOOKS</b><p>Technical literature of “xxxxxx
+xxxxxxxxx for xxxxx (M/s GSL)” comprises of the following:</p><table>
+<tgroup cols="3"><colspec colname="col1"/><colspec colname="col2"/>
+<colspec colname="col3"/>
+<tbody>
+<row>
+<entry><text>Sr. No.</text></entry>
+<entry><text>Document Title</text></entry>
+<entry><text>INBR No.</text></entry>
+</row>
+<row>
+<entry><div>1</div></entry>
+<entry></entry>
+<entry></entry>
+</row>
+<row>
+<entry><div>2</div></entry>
+<entry></entry>
+<entry></entry>
+</row>
+<row>
+<entry><div>3</div></entry>
+<entry></entry>
+<entry></entry>
+</row>
+<row>
+<entry><div>4</div></entry>
+<entry></entry>
+<entry></entry>
+</row>
+<row>
+<entry><div>5</div></entry>
+<entry></entry>
+<entry></entry>
+</row>
+<row>
+<entry><div>6</div></entry>
+<entry></entry>
+<entry></entry>
+</row>
+<row>
+<entry><div>7</div></entry>
+<entry></entry>
+<entry></entry>
+</row>
+</tbody>
+</tgroup>
+</table></section>
+</conbodydiv>
+<conbodydiv>
+<example><title>SAFETY WARNING</title><div><p>The voltages employed
+in this Equipment are </p><p>sufficiently high to endanger human life</p
+><p> POWER </p><p>MUST BE SWITCHED OFF</p><p> before servicing the
+equipment </p><p>&amp; </p><p>GREAT CARE</p><p> taken when making
+internal adjustments etc</p></div><p>FOR FIRST AID IN CASE OF ELECTRIC
+SHOCK SEE OVERLEAF</p></example>
+</conbodydiv>
+<conbodydiv>
+<section><title>FIRST AID IN CASE OF ELECTRIC SHOCK</title><table
+colsep="1" frame="none" rowsep="0">
+<tgroup cols="3">
+<?PubTbl tgroup dispwid="912.00px"?>
+<colspec align="center" colname="COLSPEC0" colwidth="98.55pt"/><colspec
+colname="col1" colsep="1" colwidth="58.31pt"/><colspec colname="col2"/>
+<tbody>
+<row rowsep="1" valign="top">
+<entry align="justify" morerows="5" rowsep="0"><image href="fig1.png">
+</image><image href="fig2.png"></image><image href="fig3.png"></image
+><image href="fig4.png"></image></entry>
+<entry><?PubTbl cell border-top-style="solid"?><text>1.</text></entry>
+<entry><?PubTbl cell border-right-style="solid" border-top-style="solid"?><div
+>SWITCH OFF. If this is not possible, PROTECT YOURSELF with dry insulating
+material and pull the victim clear of the conductor. DO NOT TOUCH
+THE VICTIM WITH YOUR BARE HANDS until he is clear of the conductor,
+but DO NOT WASTE TIME.</div></entry>
+</row>
+<row>
+<entry><text>2.</text></entry>
+<entry align="left" valign="middle"><?PubTbl cell border-right-style="solid"?><div
+>(a) Place the victim in the supine position. <div>(b) Keep the air
+passages clear by turning the head to one side, opening the patient's
+mouth and clearing it of water, saline, mucus or blood, a lot of which
+might have accumulated in the back of the throat. (Figure 1)</div
+></div></entry>
+</row>
+<row>
+<entry><text>3.</text></entry>
+<entry><?PubTbl cell border-right-style="solid"?><div>If the jaw is
+rigid try to force the mouth open by pressure on the gum behind the
+last molar tooth of the lower jaw. When the upper air passages are
+thus cleared, tilt the head backward and force the jaw forward from
+the angles of the jaw in front of the ears. This would prevent mechanical
+obstructions to the upper air passages. (Figure 2-3)</div></entry>
+</row>
+<row>
+<entry><text>4.</text></entry>
+<entry><?PubTbl cell border-right-style="solid"?><div>(a) Then hold
+the chin up and forward with one hand and pinch the nostrils of the
+victim with the other. (Figure 4) <div>(b) Take a very deep breath
+and apply your mouth to that of the victim and blow into his mouth,
+until the chest of the victim moves up indicating filling of the lungs.
+(NEVER ALLOW THE CHIN TO SAG). (Figure 4)</div></div></entry>
+</row>
+<row rowsep="4" valign="middle">
+<entry valign="top"><text>5.</text></entry>
+<entry valign="middle"><?PubTbl cell border-right-style="solid"?><div
+>When the chest has moved up, withdraw your mouth and allow the chest
+to slink back. REPEAT this process every three to four seconds until
+the victim begins to breathe again or until he is taken over by a
+medical attendant. This method can be continued in an ambulance during
+transit of the patient from the site of accident to the nearest medical
+centre.</div></entry>
+</row>
+<row>
+<entry nameend="col2" namest="col1"><?PubTbl cell border-bottom-style="solid"
+border-right-style="solid"?><text>HAVE SOMEONE ELSE AND SEND FOR A
+DOCTOR. KEEP PATIENT WARM AND LOOSEN HIS CLOTHING. DO NOT GIVE LIQUIDS
+UNTIL THE PATIENT IS CONSCIOUS.</text></entry>
+</row>
+</tbody>
+</tgroup>
+</table></section>
+</conbodydiv>
+<conbodydiv>
+<example><title>CAUTIONS/ NOTES</title><div><ol>
+<li><p>Follow all standard ship safety practices.</p></li>
+<li><p>The system is to be serviced by authorised personnel only.</p
+></li>
+<li><p>Make sure that all switches are on default position before
+switching ON the incoming supply.</p></li>
+<li><p>Prior to switching ON the system, make sure that input supply
+voltage is of specified value.</p></li>
+<li><p>Make sure that control wires in panels are secured firmly.</p
+></li>
+<li><p>Never plug/ unplug connectors, modules while system is ON.</p
+></li>
+<li><p>In humid condition switch ON the Panel Space Heater before
+switching ON panels.</p></li>
+<li><p>Make sure that all equipment/ panel doors and covers are closed
+before the panel is energized.</p></li>
+<li><p>Do not operate any power equipment with doors open unless disconnected
+from the main supply.</p></li>
+<li><p>Make sure that panels and displays are clean.</p></li>
+<li><p>Use recommended fuses.</p></li>
+<li><p>Remove temporary connections made during testing.</p></li>
+</ol></div></example>
+</conbodydiv>
+<conbodydiv>
+<example><title>DEMOLITION OF MATERIAL TO PREVENT ENEMY USE</title
+></example>
+<example><div><text><text>(a) General</text></text><div><term>The
+demolition procedure outlined below will be used to prevent the enemy
+from using or salvaging this equipment. DEMOLITION OF THE EQUIPMENT
+WILL BE DONE ONLY ON ORDER OF THE COMMANDING OFFICER.</term></div
+><div><text><text>(b) Methods of Destruction</text></text><div><term
+>Use any or all the following methods to destroy the equipment..</term
+><ol>
+<li><p>Smash – Smash the Crystals, Controls, Semiconductors, Coils,
+Switches, Transformers and Headsets, use Sledges, Hand-axes, Pickaxes,
+Hammers crowbars or heavy tools.</p></li>
+<li><p>Cut - Cut the Cords, Headsets and Wiring: use axes, hand-axes
+or hatchets.</p></li>
+<li><p>Burn - Burn the Cords, Resistors, Capacitors, Coils, Wiring,
+and Technical Manuals, use Gasoline, Kerosene, Oil, Flamethrowers
+or Incendiary.</p></li>
+<li><p>Bend - Bend the panels, cabinet and chassis.</p></li>
+<li><p>Explosives - If explosives are necessary, use firearms, grenades
+or TNT.</p></li>
+<li><p>Disposal - Bury or scatter the destroyed parts in slits trenches,
+fox holes or other holes or throw them into streams.</p></li>
+</ol></div></div></div></example>
+</conbodydiv>
+<conbodydiv>
+<section><title>RESTRICTED</title><b>CHANGE NOTICE</b></section>
+<example><image href="fig.png"></image><i>L&amp;T Precision Engineering
+and Systems</i><table>
+<tgroup cols="4"><colspec colname="col1"/><colspec colname="col2"/>
+<colspec colname="col3"/><colspec colname="col4"/>
+<tbody>
+<row>
+<entry><text>TITLE OF PUBLICATION</text></entry>
+<entry><text>CODE NO. AND DATE</text></entry>
+<entry><text>PREVIOUS CHANGE</text></entry>
+<entry><text>CHANGE NOTICE NO. AND DATE</text></entry>
+</row>
+<row>
+<entry></entry>
+<entry></entry>
+<entry></entry>
+<entry></entry>
+</row>
+<row>
+<entry></entry>
+<entry></entry>
+<entry></entry>
+<entry></entry>
+</row>
+<row>
+<entry></entry>
+<entry></entry>
+<entry></entry>
+<entry></entry>
+</row>
+</tbody>
+</tgroup>
+</table></example>
+</conbodydiv>
+<conbodydiv>
+<section><b>LIST OF ABBREVIATIONS</b><table>
+<tgroup cols="2"><colspec colname="col1"/><colspec colname="col2"/>
+<tbody>
+<row>
+<entry><text>Abbreviations</text></entry>
+<entry><text>Description</text></entry>
+</row>
+<row>
+<entry></entry>
+<entry></entry>
+</row>
+<row>
+<entry></entry>
+<entry></entry>
+</row>
+<row>
+<entry></entry>
+<entry></entry>
+</row>
+<row>
+<entry></entry>
+<entry></entry>
+</row>
+<row>
+<entry></entry>
+<entry></entry>
+</row>
+<row>
+<entry></entry>
+<entry></entry>
+</row>
+<row>
+<entry></entry>
+<entry></entry>
+</row>
+<row>
+<entry></entry>
+<entry></entry>
+</row>
+<row>
+<entry></entry>
+<entry></entry>
+</row>
+<row>
+<entry></entry>
+<entry></entry>
+</row>
+<row>
+<entry></entry>
+<entry></entry>
+</row>
+<row>
+<entry></entry>
+<entry></entry>
+</row>
+<row>
+<entry></entry>
+<entry></entry>
+</row>
+<row>
+<entry></entry>
+<entry></entry>
+</row>
+<row>
+<entry></entry>
+<entry></entry>
+</row>
+<row>
+<entry></entry>
+<entry></entry>
+</row>
+<row>
+<entry></entry>
+<entry></entry>
+</row>
+<row>
+<entry></entry>
+<entry></entry>
+</row>
+<row>
+<entry></entry>
+<entry></entry>
+</row>
+<row>
+<entry></entry>
+<entry></entry>
+</row>
+</tbody>
+</tgroup>
+</table></section>
+</conbodydiv>
+<conbodydiv>
+<section><b>LIST OF CONTENTS</b></section>
+</conbodydiv>
+<conbodydiv>
+<section><b>LIST OF FIGURES</b></section>
+</conbodydiv>
+<conbodydiv>
+<section><b>LIST OF TABLES</b></section>
+</conbodydiv>
+<conbodydiv>
+<section><div><b>XXXXXFOR</b></div><div><b>XXXXXXX (XXXXX)</b></div
+><div><b>M/S XXXXX (YARD XXX TO XXXX)</b></div><table>
+<tgroup cols="1">
+<?PubTbl tgroup dispwid="165.00mm"?>
+<colspec colname="col1" colwidth="6.50in"/>
+<tbody>
+<row>
+<?PubTbl row rht="6.50in"?>
+<entry></entry>
+</row>
+</tbody>
+</tgroup>
+</table></section>
+</conbodydiv>
+<conbodydiv>
+<section><b>DESCRIPTION OF SYMBOLS</b><table colsep="0" frame="none"
+rowsep="0">
+<tgroup cols="2"><colspec colname="col1"/><colspec colname="col2"/>
+<tbody>
+<row>
+<entry><div><image href="img1.png"></image>This symbol indicates that
+this operation or action involves high voltage.</div></entry>
+<entry><image href="img7.png"></image><div>Denotes additional information.</div
+></entry>
+</row>
+<row>
+<entry><div><image href="img2.png"></image>This symbol indicates that
+this operation or action involves Highly Flammable material.</div
+></entry>
+<entry><image href="img8.png"></image><div>Denotes possibility of
+danger to personnel due to improper use of equipment.</div></entry>
+</row>
+<row>
+<entry><div><image href="img3.png"></image>This symbol indicates that
+system operation need to be stopped immediately.</div></entry>
+<entry><image href="img9.png"></image><div>Denotes possibility of
+damage to equipment.</div></entry>
+</row>
+<row>
+<entry><div><image href="img4.png"></image>This symbol indicates that
+this operation or action involves hot surface areas.</div></entry>
+<entry></entry>
+</row>
+<row>
+<entry><div><image href="img5.png"></image>This symbol indicates that
+this operation or action to be carried out using antistatic wears.</div
+></entry>
+<entry></entry>
+</row>
+<row>
+<entry><div><image href="img6.png"></image>This symbol indicates that
+this operation or action involves high level sound noise.</div></entry><?Pub
+Caret -1?>
+<entry></entry>
+</row>
+</tbody>
+</tgroup>
+</table></section>
+</conbodydiv>
+<conbodydiv>
+<section><div><b>Chapter 1</b></div><div><b>Introduction</b></div
+></section>
+<example><option>This chapter covers the following topics:</option
+><table frame="topbot">
+<tgroup cols="1"><colspec colname="col1"/>
+<tbody>
+<row valign="bottom">
+<entry>1.1 Purpose</entry>
+</row>
+<row>
+<entry>1.2 System Description</entry>
+</row>
+<row>
+<entry>1.3 System Specification</entry>
+</row>
+<row>
+<entry><term>1.3.1 Document Overview</term></entry>
+</row>
+</tbody>
+</tgroup>
+</table></example>
+</conbodydiv>
+<section><div><u>1.1 PURPOSE</u></div><div><option>This document serves
+as a comprehensive guide ts.</option></div><div>1.2 SYSTEM DESCRIPTION</div
+><div><option> : </option><div><option>(a) xxxxxxxxxxx.</option></div
+><div><option>(b) xxxxx. </option></div><div><option>xxxxxxx:</option
+></div><div><option>(a) xxxxxxxxx.</option></div><div><option>(b)
+xxxxxx.</option></div></div></section>
+<conbodydiv>
+<example><draft-comment>Figure 1-1: Block Diagram of System</draft-comment
+></example>
+</conbodydiv>
+<section></section>
+</conbody>
+</concept>

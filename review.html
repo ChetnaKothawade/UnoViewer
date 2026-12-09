@@ -1,0 +1,1779 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UNOSIM - Water Pump IETM</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #efeee9;
+    color: #252923;
+}
+
+body {
+    padding: 12px;
+}
+
+.app-layout {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    gap: 12px;
+    overflow: hidden;
+}
+
+.sidebar {
+    width: 255px;
+    min-width: 255px;
+    height: 100%;
+    background: #efeee9;
+    display: flex;
+    flex-direction: column;
+    padding: 15px 10px;
+    overflow: hidden;
+}
+
+.brand {
+    padding: 8px 12px 20px;
+}
+
+.brand h2 {
+    margin: 0;
+    font-size: 23px;
+    letter-spacing: 2px;
+    color: #171918;
+}
+
+.brand p {
+    margin: 4px 0 0;
+    font-size: 9px;
+    letter-spacing: 1.3px;
+    color: #888a80;
+}
+
+.brand img {
+    max-width: 125px;
+    max-height: 40px;
+    object-fit: contain;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.sidebar-heading {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    color: #92938b;
+    padding: 8px 12px;
+}
+
+.sidebar-links {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.sidebar a {
+    display: flex;
+    align-items: center;
+    min-height: 0;
+    padding: 6px 10px;
+    border-radius: 30px;
+    text-decoration: none;
+    color: #0a0000;
+    font-size: 11px;
+    line-height: 1.15;
+    transition: 0.2s;
+}
+
+.sidebar a:hover {
+    background: #ffffff;
+    color: #20231f;
+}
+
+.sidebar a.active {
+    background: #171918;
+    color: white;
+    font-weight: 600;
+}
+
+.sidebar a:not(.active)::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    margin-right: 8px;
+    border-radius: 50%;
+    background: #c8c9c0;
+    flex-shrink: 0;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding: 12px;
+    font-size: 10px;
+    color: #92938b;
+}
+
+.main-panel {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    background: #fafaf8;
+    border-radius: 22px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 5px 25px rgba(40, 40, 30, 0.04);
+}
+
+.top-header {
+    height: 72px;
+    min-height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 25px;
+    border-bottom: 1px solid #eeeee9;
+}
+
+.page-title h2 {
+    font-size: 19px;
+    margin: 0;
+    font-weight: 700;
+    color: #252923;
+}
+
+.page-title p {
+    font-size: 11px;
+    color: #92958c;
+    margin: 4px 0 0;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.header-actions button {
+    border: 1px solid #e8e8e1;
+    background: #ffffff;
+    color: #55594f;
+    padding: 8px 12px;
+    border-radius: 30px;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.header-actions button:hover {
+    background: #edf0e7;
+}
+
+.profile-container {
+    position: relative;
+}
+
+.profile-dropdown {
+    display: none;
+    position: absolute;
+    top: 38px;
+    right: 0;
+    width: 155px;
+    background: white;
+    border: 1px solid #e8e8e1;
+    border-radius: 12px;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.10);
+    overflow: hidden;
+    z-index: 100;
+}
+
+.profile-dropdown button {
+    display: block;
+    width: 100%;
+    border: none;
+    border-radius: 0;
+    text-align: left;
+    background: white;
+    padding: 11px;
+}
+
+.profile-dropdown button:hover {
+    background: #f1f2ed;
+}
+
+.toolbar {
+    min-height: 53px;
+    height: 53px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 0 22px;
+    border-bottom: 1px solid #eeeee9;
+    overflow: hidden;
+}
+
+.toolbar button {
+    background: #f0f0eb;
+    border: 1px solid transparent;
+    color: #55594f;
+    padding: 8px 13px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.toolbar button:hover {
+    background: #e4e8da;
+    color: #292e23;
+}
+
+.status-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    padding: 15px 22px;
+}
+
+.status-card {
+    border-radius: 12px;
+    padding: 11px 14px;
+    min-width: 0;
+}
+
+.status-card small {
+    display: block;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    opacity: 0.75;
+}
+
+.status-card strong {
+    display: block;
+    margin-top: 5px;
+    font-size: 14px;
+}
+
+.olive {
+    background: #e8eedc;
+    color: #566340;
+}
+
+.blue {
+    background: #e3edf5;
+    color: #45647c;
+}
+
+.sand {
+    background: #f3e9d9;
+    color: #846c4b;
+}
+
+.coral {
+    background: #f4e3df;
+    color: #93665d;
+}
+
+.viewer-heading {
+    padding: 0 22px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.viewer-heading h3 {
+    margin: 0;
+    font-size: 13px;
+    color: #343830;
+}
+
+.viewer-heading span {
+    font-size: 10px;
+    color: #999b92;
+}
+
+.content {
+    flex: 1;
+    min-height: 0;
+    margin: 0 20px 18px;
+    background: white;
+    border: 1px solid #eeeee9;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.content {
+    position: relative;
+    display: flex; 
+    flex: 1;
+    min-height: 0;
+    margin: 0 20px 18px;
+    background: white;
+    border: 1px solid #eeeee9;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+/* .watermark-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    overflow: hidden;
+} */
+
+/* .watermark-item {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    opacity: 0.12;
+    transform: rotate(-25deg);
+    color: #555;
+    white-space: nowrap;
+}
+
+.watermark-item img {
+    width: 38px;
+    height: 25px;
+    object-fit: contain;
+}
+
+.watermark-item span {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.watermark-item small {
+    font-size: 7px;
+    letter-spacing: 1px;
+}
+
+.wm1 { top: 10%; left: 12%; }
+.wm2 { top: 15%; right: 12%; }
+.wm3 { top: 43%; left: 42%; }
+.wm4 { bottom: 15%; left: 12%; }
+.wm5 { bottom: 10%; right: 12%; } */
+
+iframe {
+    position: relative;
+    z-index: 1;
+    flex: 1;   
+    min-width: 0; 
+    height: 100%;
+    border: none;
+    display: block;
+    background: transparent;
+}
+
+.right-graphic-panel {
+    position: relative;
+    z-index: 3;
+    display: none;
+    width: 45%;
+    height: 100%;
+    border-left: 1px solid #eeeee9;
+    background: #fafaf8;
+    flex-direction: column;
+    padding: 16px;
+    overflow: auto;
+}
+
+@media(max-width: 1000px) {
+    .sidebar {
+        width: 210px;
+        min-width: 210px;
+    }
+
+    .toolbar {
+        padding: 0 10px;
+        gap: 4px;
+    }
+
+    .toolbar button {
+        padding: 7px 8px;
+        font-size: 10px;
+    }
+
+    .header-actions button {
+        padding: 7px 8px;
+    }
+}
+
+@media(max-height: 750px) {
+    .sidebar {
+        padding-top: 7px;
+        padding-bottom: 7px;
+    }
+
+    .brand {
+        padding-bottom: 8px;
+    }
+
+    .sidebar a {
+        padding-top: 4px;
+        padding-bottom: 4px;
+        font-size: 10px;
+    }
+
+    .status-strip {
+        padding-top: 8px;
+        padding-bottom: 8px;
+    }
+}
+
+:root {
+    color-scheme: light;
+    --ink: #172b3b;
+    --muted: #738395;
+    --line: #e3eaf0;
+    --teal: #167d79;
+    --teal-dark: #116663;
+    --canvas: #edf2f6;
+}
+
+body {
+    padding: 16px;
+    background: var(--canvas);
+    color: var(--ink);
+}
+
+.app-layout {
+    gap: 16px;
+}
+
+.sidebar {
+    width: 272px;
+    min-width: 272px;
+    padding: clamp(8px, 1.8vh, 20px) 12px clamp(6px, 1vh, 12px);
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 20px;
+    background: linear-gradient(160deg, #17364d 0%, #10283c 100%);
+    box-shadow: 0 16px 38px rgba(20, 42, 60, .16);
+    color: #f3f7fa;
+}
+
+.brand {
+    flex-shrink: 0;
+    padding: 2px 10px clamp(6px, 1.2vh, 14px);
+}
+
+.brand h2 {
+    color: #fff;
+    font-size: 19px;
+    letter-spacing: 1.7px;
+}
+
+.brand p {
+    color: #9eb4c3;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+.brand img {
+    width: 100%;
+    max-width: 220px;
+    max-height: 64px;
+    padding: 8px 10px;
+    margin-bottom: clamp(4px, .7vh, 8px);
+    border: 1px solid rgba(255,255,255,.82);
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 5px 14px rgba(0,0,0,.14);
+    object-fit: contain;
+}
+
+.sidebar-heading {
+    flex-shrink: 0;
+    padding: clamp(3px, .6vh, 8px) 10px;
+    color: #89a5b7;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+.sidebar-search {
+    display: block;
+    width: 100%;
+    padding: clamp(5px, .7vh, 8px) 10px;
+    border: 1px solid rgba(207, 225, 237, .17);
+    border-radius: 10px;
+    outline: none;
+    background: rgba(255,255,255,.08);
+    color: #fff;
+    font: inherit;
+    font-size: 12px;
+    transition: border-color .2s, background .2s, box-shadow .2s;
+}
+
+.sidebar-search::placeholder {
+    color: #a4b8c5;
+}
+
+.sidebar-search:focus {
+    border-color: #69c5bc;
+    background: rgba(255,255,255,.12);
+    box-shadow: 0 0 0 3px rgba(105,197,188,.14);
+}
+
+.sidebar-search-wrap {
+    position: relative;
+    z-index: 40;
+    flex-shrink: 0;
+    width: calc(100% - 18px);
+    margin: 0 9px clamp(5px, .8vh, 10px);
+}
+
+.sidebar-suggestions {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    left: 0;
+    z-index: 50;
+    max-height: min(45vh, 320px);
+    overflow-y: auto;
+    padding: 5px;
+    border: 1px solid rgba(207, 225, 237, .2);
+    border-radius: 12px;
+    background: #10283c;
+    box-shadow: 0 14px 28px rgba(0,0,0,.28);
+}
+
+.sidebar-suggestions[hidden] {
+    display: none;
+}
+
+.sidebar-suggestion-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.sidebar-suggestion-option {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 10px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #f3f7fa;
+    font: inherit;
+    font-size: 11px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.sidebar-suggestion-option:hover,
+.sidebar-suggestion-option.is-active {
+    background: rgba(255,255,255,.12);
+}
+
+.sidebar-suggestion-option > span:first-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.sidebar-suggestion-option mark {
+    border-radius: 2px;
+    background: #d3eee9;
+    color: #124b47;
+}
+
+.sidebar-suggestion-open {
+    flex-shrink: 0;
+    color: #9eb4c3;
+    font-size: 9px;
+}
+
+.sidebar-suggestion-empty {
+    margin: 0;
+    padding: 10px;
+    color: #c1d0d9;
+    font-size: 11px;
+}
+
+.sidebar.has-filter-query .sidebar-links,
+.sidebar.has-filter-query .sidebar-footer {
+    visibility: hidden;
+}
+
+.sidebar-links {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+    gap: 1px;
+    overflow: visible;
+    padding: 0 4px;
+}
+
+.sidebar a {
+    flex: 1 1 0;
+    min-height: 0;
+    padding: clamp(2px, .55vh, 7px) 9px;
+    border-radius: 9px;
+    color: #c4d2dc;
+    font-size: clamp(9px, 1.35vh, 11px);
+    line-height: 1.12;
+    transition: background .18s, color .18s, transform .18s;
+}
+
+.sidebar a:hover {
+    transform: translateX(2px);
+    background: rgba(255,255,255,.09);
+    color: #fff;
+}
+
+.sidebar a.active {
+    background: #e8f5f2;
+    color: #155e5b;
+    box-shadow: 0 5px 16px rgba(4, 20, 30, .12);
+}
+
+.sidebar a:not(.active)::before {
+    width: 6px;
+    height: 6px;
+    background: #6f8b9b;
+}
+
+.sidebar a.active::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    margin-right: 8px;
+    border-radius: 50%;
+    background: var(--teal);
+    flex-shrink: 0;
+}
+
+.sidebar-footer {
+    flex-shrink: 0;
+    padding: clamp(6px, 1vh, 12px) 10px 2px;
+    color: #89a5b7;
+    font-size: 9px;
+    letter-spacing: .4px;
+}
+
+.main-panel {
+    border: 1px solid #e6ecf1;
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 16px 38px rgba(20, 42, 60, .08);
+}
+
+.top-header {
+    min-height: 78px;
+    height: auto;
+    padding: 0 28px;
+    border-bottom-color: var(--line);
+}
+
+.page-title h2 {
+    color: var(--ink);
+    font-size: 20px;
+    letter-spacing: -.35px;
+}
+
+.page-title p {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.header-actions {
+    gap: 8px;
+}
+
+.header-actions button,
+.toolbar button {
+    min-height: 36px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #fff;
+    color: #42586a;
+    font-size: 11px;
+    font-weight: 600;
+    transition: background .18s, border-color .18s, color .18s, transform .18s, box-shadow .18s;
+}
+
+.header-actions button {
+    padding: 8px 12px;
+}
+
+.header-actions button:hover,
+.toolbar button:hover {
+    transform: translateY(-1px);
+    border-color: #c5d8df;
+    background: #f4f8fa;
+    color: var(--ink);
+    box-shadow: 0 4px 10px rgba(25, 55, 75, .07);
+}
+
+.header-actions button:focus-visible,
+.toolbar button:focus-visible,
+.sidebar a:focus-visible,
+.sidebar-search:focus-visible {
+    outline: 3px solid rgba(22,125,121,.3);
+    outline-offset: 2px;
+}
+
+.profile-dropdown {
+    top: calc(100% + 8px);
+    width: 180px;
+    border-color: var(--line);
+    border-radius: 12px;
+    box-shadow: 0 16px 32px rgba(20, 42, 60, .16);
+}
+
+.profile-dropdown.is-open {
+    display: block;
+}
+
+.profile-dropdown button {
+    min-height: 40px;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.toolbar {
+    min-height: 58px;
+    height: auto;
+    gap: 8px;
+    padding: 10px 24px;
+    border-bottom-color: var(--line);
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+
+.toolbar button {
+    padding: 8px 13px;
+    white-space: nowrap;
+}
+
+.toolbar button.is-saved {
+    border-color: #b7ddd5;
+    background: #e8f5f2;
+    color: #155e5b;
+}
+
+.manual-search-panel {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 6px;
+    padding: 3px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #f7f9fb;
+}
+
+.manual-search-panel[hidden],
+.nav-empty[hidden] {
+    display: none;
+}
+
+.manual-search-panel input {
+    width: clamp(150px, 22vw, 250px);
+    min-height: 32px;
+    padding: 6px 10px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    outline: none;
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+    font-size: 11px;
+}
+
+.manual-search-panel input:focus {
+    border-color: #77b9b2;
+    box-shadow: 0 0 0 3px rgba(22,125,121,.12);
+}
+
+.manual-search-panel button {
+    min-height: 32px;
+    padding: 6px 10px;
+}
+
+.nav-empty {
+    margin: 4px 12px;
+    color: #adc0cc;
+    font-size: 10px;
+    line-height: 1.4;
+}
+
+.content {
+    gap: 0;
+    margin: 16px 20px 20px;
+    border: 1px solid #e5ebf0;
+    border-radius: 14px;
+    background: #f7f9fb;
+    box-shadow: 0 5px 18px rgba(20, 42, 60, .04);
+}
+
+.document-viewer {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    background: #fff;
+}
+
+.document-toolbar {
+    display: flex;
+    min-height: 58px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 18px;
+    border-bottom: 1px solid var(--line);
+    background: #fff;
+}
+
+.document-label {
+    display: block;
+    margin-bottom: 3px;
+    color: #8a9aaa;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+.document-toolbar strong {
+    color: var(--ink);
+    font-size: 12px;
+}
+
+.document-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--muted);
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.document-maximize-button {
+    display: inline-flex;
+    width: 30px;
+    height: 30px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--ink);
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.document-maximize-button:hover {
+    background: #f0f4f6;
+}
+
+.main-panel.is-document-maximized .content {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    z-index: 20;
+    overflow: hidden;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #54a889;
+    box-shadow: 0 0 0 3px #e8f5ef;
+}
+
+.content iframe {
+    width: 100%;
+    min-height: 0;
+    border: 0;
+    background: #fff;
+}
+
+.right-graphic-panel {
+    width: 40%;
+    border-left-color: var(--line);
+    background: #f7f9fb;
+}
+
+.right-graphic-header {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+}
+
+.right-graphic-header button {
+    min-width: 32px;
+    min-height: 30px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--ink);
+    cursor: pointer;
+}
+
+.right-graphic-stage {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    align-items: center;
+    justify-content: center;
+    overflow: auto;
+}
+
+.right-graphic-stage img,
+.right-graphic-stage video {
+    flex: 0 0 auto;
+    max-width: 100%;
+    max-height: 100%;
+    transform-origin: center;
+}
+
+.right-graphic-caption {
+    flex: 0 0 auto;
+    padding: 10px 4px 0;
+    border-top: 1px solid var(--line);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.toast {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 200;
+    max-width: min(360px, calc(100vw - 32px));
+    padding: 12px 16px;
+    transform: translateY(12px);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 12px;
+    background: #17364d;
+    box-shadow: 0 12px 28px rgba(20,42,60,.2);
+    color: #fff;
+    font-size: 12px;
+    line-height: 1.45;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s, transform .2s;
+}
+
+.toast.is-visible {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.mobile-menu-toggle {
+    display: none;
+}
+
+@media(max-width: 760px) {
+    body {
+        padding: 8px;
+    }
+
+    .app-layout {
+        position: relative;
+        gap: 0;
+    }
+
+    .sidebar {
+        position: absolute;
+        z-index: 30;
+        top: 8px;
+        bottom: 8px;
+        left: 8px;
+        display: none;
+        width: min(280px, calc(100vw - 32px));
+        min-width: 0;
+        height: auto;
+    }
+
+    .sidebar.is-open {
+        display: flex;
+    }
+
+    .main-panel {
+        width: 100%;
+        border-radius: 16px;
+    }
+
+    .top-header {
+        min-height: 70px;
+        padding: 10px 14px;
+    }
+
+    .page-title h2 {
+        font-size: 16px;
+    }
+
+    .page-title p {
+        font-size: 10px;
+    }
+
+    .header-actions {
+        gap: 5px;
+    }
+
+    .header-actions button {
+        min-height: 34px;
+        padding: 7px 9px;
+    }
+
+    .mobile-menu-toggle {
+        display: inline-flex;
+    }
+
+    .toolbar {
+        padding: 8px 12px;
+    }
+
+    .manual-search-panel input {
+        width: 140px;
+    }
+
+    .content {
+        margin: 10px;
+    }
+
+    .right-graphic-panel {
+        position: absolute;
+        z-index: 5;
+        right: 0;
+        width: min(78%, 420px);
+        box-shadow: -10px 0 28px rgba(20,42,60,.12);
+    }
+}
+
+@media(max-width: 520px) {
+    .top-header {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .page-title {
+        flex: 1;
+        min-width: 120px;
+    }
+
+    .header-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+
+    .document-toolbar {
+        min-height: 52px;
+        padding: 8px 12px;
+    }
+}
+
+@media(max-height: 580px) {
+    .sidebar {
+        padding-top: 6px;
+        padding-bottom: 5px;
+    }
+
+    .brand {
+        padding-bottom: 4px;
+    }
+
+    .brand img {
+        max-height: 52px;
+        padding: 5px 8px;
+        margin-bottom: 2px;
+    }
+
+    .brand p {
+        margin-top: 2px;
+        font-size: 7px;
+    }
+
+    .sidebar-footer {
+        display: none;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <img src="images/unosim.png" alt="UNOSIM Logo">
+
+            
+            <p>TECHNICAL DOCUMENTATION</p>
+
+        </div>
+
+        <div class="sidebar-heading">WORKSPACE</div>
+
+        <div class="sidebar-search-wrap">
+            <input
+                id="documentFilter"
+                class="sidebar-search"
+                type="search"
+                placeholder="Search sections..."
+                aria-label="Search workspace sections"
+                title="Search sections"
+                aria-autocomplete="list"
+                aria-controls="documentSuggestionList"
+                aria-expanded="false">
+            <div id="documentSuggestions" class="sidebar-suggestions" hidden>
+                <div id="documentSuggestionList" class="sidebar-suggestion-list" role="listbox" aria-label="Matching sections"></div>
+                <p id="documentSuggestionEmpty" class="sidebar-suggestion-empty" role="status" hidden>No matching sections</p>
+            </div>
+        </div>
+
+        <nav class="sidebar-links" id="documentLinks" aria-label="Manual sections">
+
+            <a class="active" aria-current="page" href="Water Pump IETM.html" target="manual">User Handbook</a>
+            <a href="Demo.htm" target="manual">Design Specifications</a>
+            <a href="Details.dita" target="manual">Technical Manuals</a>
+            <a href="Demo.htm" target="manual">Illustrated Spare Part List</a>
+            <a href="Demo.htm" target="manual">Manufactured Recommended List of Spares</a>
+            <a href="Demo.htm" target="manual">Diagnostic and Installation</a>
+            <a href="Demo.htm" target="manual">Special Maintenance Tool</a>
+            <a href="Demo.htm" target="manual">Initial Stocking Guide</a>
+            <a href="Demo.htm" target="manual">Maintenance Scale</a>
+            <a href="Demo.htm" target="manual">Permissive Repair Schedule</a>
+            <a href="Demo.htm" target="manual">Inventory</a>
+            <a href="Demo.htm" target="manual">OEM Manuals</a>
+            <a href="Demo.htm" target="manual">Operating Manuals</a>
+            <a href="Demo.htm" target="manual">Combat Manuals</a>
+            <a href="Demo.htm" target="manual">Deployment Manuals</a>
+            <a href="Demo.htm" target="manual">Air Transportation Manuals</a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            UNOSIM TECHDOCS · IETM PORTAL
+        </div>
+
+    </aside>
+
+    <main class="main-panel">
+
+        <header class="top-header">
+
+            <button class="mobile-menu-toggle" type="button" aria-label="Open document navigation" onclick="toggleSidebar()">☰</button>
+
+            <div class="page-title">
+                <h2>Water Pump IETM</h2>
+                <p>Interactive Electronic Technical Manual</p>
+            </div>
+
+            <div class="header-actions">
+
+                <div class="profile-container">
+
+                    <button id="profileMenuToggle" aria-expanded="false" aria-controls="profileMenu" onclick="toggleMenu()">☰ Menu</button>
+
+                    <div class="profile-dropdown" id="profileMenu">
+                        <button onclick="showProfile()">👤 Profile</button>
+                        <button onclick="showBookmarks()">🔖 Bookmarks</button>
+                        <button onclick="showAnnotations()">📝 Annotations</button>
+                    </div>
+
+                </div>
+
+                <button onclick="syncManual()">Sync ↻</button>
+                <button onclick="logout()">Logout</button>
+
+                <button aria-label="Previous document" title="Previous document" onclick="previousManual()">←</button>
+                <button aria-label="Next document" title="Next document" onclick="nextManual()">→</button>
+
+            </div>
+
+        </header>
+
+        <div class="toolbar">
+
+            <button onclick="showWindchill()">Windchill</button>
+            <button id="bookmarkToggle" aria-pressed="false" onclick="toggleBookmark()">★ Save</button>
+            <button onclick="showList()">☷ List</button>
+            <button onclick="printManual()">▣ Print</button>
+            <button id="searchToggle" aria-expanded="false" aria-controls="manualSearchPanel" onclick="searchManual()">⌕ Find</button>
+            <div class="manual-search-panel" id="manualSearchPanel" hidden>
+                <input id="manualSearchInput" type="search" placeholder="Find in this document..." aria-label="Find in this document">
+                <button onclick="findInManual()">Find</button>
+                <button aria-label="Close document search" title="Close search" onclick="closeManualSearch()">✕</button>
+            </div>
+            <button onclick="showFeedback()">Feedback</button>
+            <button onclick="showAnnotations()">Annotations</button>
+
+        </div>
+
+        <section class="content">
+
+            <!-- <div class="watermark-layer">
+    <div class="watermark-item wm1">
+        <img src="unosim_logo.jfif" alt="">
+        <span>UNOSIM</span>
+        <small>TECHNICAL DOCUMENTATION</small>
+    </div>
+
+    <div class="watermark-item wm2">
+        <img src="unosim_logo.jfif" alt="">
+        <span>UNOSIM</span>
+        <small>TECHNICAL DOCUMENTATION</small>
+    </div>
+
+    <div class="watermark-item wm3">
+        <img src="unosim_logo.jfif" alt="">
+        <span>UNOSIM</span>
+        <small>TECHNICAL DOCUMENTATION</small>
+    </div>
+
+    <div class="watermark-item wm4">
+        <img src="unosim_logo.jfif" alt="">
+        <span>UNOSIM</span>
+        <small>TECHNICAL DOCUMENTATION</small>
+    </div>
+
+    <div class="watermark-item wm5">
+        <img src="unosim_logo.jfif" alt="">
+        <span>UNOSIM</span>
+        <small>TECHNICAL DOCUMENTATION</small>
+    </div>
+</div> -->
+
+            <div class="document-viewer">
+                <div class="document-toolbar">
+                    <div>
+                        <span class="document-label">DOCUMENT VIEWER</span>
+                        <strong id="activeDocumentName">User Handbook</strong>
+                    </div>
+                    <div class="document-status" aria-live="polite">
+                        <span class="status-dot"></span>
+                        <span id="sync-status">Ready</span>
+                        <button
+                            id="documentMaximizeButton"
+                            class="document-maximize-button"
+                            type="button"
+                            aria-label="Maximize document viewer"
+                            aria-pressed="false"
+                            title="Maximize document viewer"
+                            onclick="toggleDocumentMaximize()">⛶</button>
+                    </div>
+                </div>
+                <iframe
+                    name="manual"
+                    id="manualFrame"
+                    title="Manual content"
+                    src="Water Pump IETM.html">
+                </iframe>
+            </div>
+            
+            <div id="right-graphic-panel" class="right-graphic-panel">
+                <div class="right-graphic-header" aria-label="Media controls">
+                    <button type="button" aria-label="Zoom out" title="Zoom out" onclick="zoomGraphic(-0.25)">−</button>
+                    <button type="button" aria-label="Zoom in" title="Zoom in" onclick="zoomGraphic(0.25)">+</button>
+                    <button type="button" aria-label="Close media viewer" title="Close" onclick="closeGraphicPanel()">Close ✕</button>
+                </div>
+                <div class="right-graphic-stage">
+                    <img id="right-graphic-img" src="" alt="Figure" style="display: none; object-fit: contain; border: 1px solid #e8e8e1; border-radius: 8px; background: #fff;">
+                    <video id="right-graphic-video" controls style="display: none; border: 1px solid #e8e8e1; border-radius: 8px; background: #000;" autoplay></video>
+                </div>
+                <div id="right-graphic-title" class="right-graphic-caption">Figure Viewer</div>
+            </div>
+        </section>
+
+    </main>
+
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const manualFrame = document.getElementById("manualFrame");
+const documentLinks = document.getElementById("documentLinks");
+const documentLinkOrder = Array.from(documentLinks.querySelectorAll("a"));
+const documentFilter = document.getElementById("documentFilter");
+const documentSuggestions = document.getElementById("documentSuggestions");
+const documentSuggestionList = document.getElementById("documentSuggestionList");
+const documentSuggestionEmpty = document.getElementById("documentSuggestionEmpty");
+const workspaceSidebar = document.querySelector(".sidebar");
+const manualSearchPanel = document.getElementById("manualSearchPanel");
+const manualSearchInput = document.getElementById("manualSearchInput");
+const searchToggle = document.getElementById("searchToggle");
+const profileMenu = document.getElementById("profileMenu");
+const profileMenuToggle = document.getElementById("profileMenuToggle");
+const bookmarkToggle = document.getElementById("bookmarkToggle");
+const toast = document.getElementById("toast");
+const mainPanel = document.querySelector(".main-panel");
+const documentMaximizeButton = document.getElementById("documentMaximizeButton");
+const annotations = [];
+const bookmarks = new Set();
+let toastTimeout;
+let graphicZoom = 1;
+let activeSuggestionIndex = -1;
+
+function resetGraphicZoom() {
+    graphicZoom = 1;
+    document.getElementById("right-graphic-img").style.transform = "";
+    document.getElementById("right-graphic-video").style.transform = "";
+}
+
+function zoomGraphic(amount) {
+    graphicZoom = Math.min(3, Math.max(0.5, graphicZoom + amount));
+    const img = document.getElementById("right-graphic-img");
+    const video = document.getElementById("right-graphic-video");
+    const media = img.style.display === "none" ? video : img;
+    media.style.transform = "scale(" + graphicZoom + ")";
+}
+
+function closeGraphicPanel() {
+    const panel = document.getElementById("right-graphic-panel");
+    const img = document.getElementById("right-graphic-img");
+    const video = document.getElementById("right-graphic-video");
+    video.pause();
+    video.removeAttribute("src");
+    video.load();
+    img.removeAttribute("src");
+    img.style.display = "none";
+    video.style.display = "none";
+    resetGraphicZoom();
+    panel.style.display = "none";
+}
+
+function toggleDocumentMaximize() {
+    const isMaximized = mainPanel.classList.toggle("is-document-maximized");
+    const label = isMaximized ? "Restore document viewer" : "Maximize document viewer";
+    documentMaximizeButton.setAttribute("aria-label", label);
+    documentMaximizeButton.setAttribute("title", label);
+    documentMaximizeButton.setAttribute("aria-pressed", String(isMaximized));
+    documentMaximizeButton.textContent = isMaximized ? "❐" : "⛶";
+}
+
+function showToast(message) {
+    toast.textContent = message;
+    toast.classList.add("is-visible");
+    window.clearTimeout(toastTimeout);
+    toastTimeout = window.setTimeout(function () {
+        toast.classList.remove("is-visible");
+    }, 2800);
+}
+
+function currentDocumentLink() {
+    return documentLinks.querySelector("a.active");
+}
+
+function showProfile() {
+    showToast("Profile settings are not connected in this preview.");
+}
+
+function showAnnotations() {
+    const note = prompt("Add an annotation for this document:");
+    if (!note || !note.trim()) return;
+
+    const link = currentDocumentLink();
+    annotations.push({
+        document: link ? link.textContent.trim() : "Manual",
+        text: note.trim()
+    });
+    showToast("Annotation saved for this session.");
+}
+
+function showBookmarks() {
+    if (bookmarks.size === 0) {
+        showToast("No documents are saved yet.");
+        return;
+    }
+
+    const savedNames = Array.from(bookmarks).map(function (href) {
+        const link = Array.from(documentLinks.querySelectorAll("a")).find(function (item) {
+            return item.href === href;
+        });
+        return link ? link.textContent.trim() : href;
+    });
+    showToast("Saved: " + savedNames.join(", "));
+}
+
+function toggleBookmark() {
+    const link = currentDocumentLink();
+    if (!link) return;
+
+    if (bookmarks.has(link.href)) {
+        bookmarks.delete(link.href);
+        bookmarkToggle.classList.remove("is-saved");
+        bookmarkToggle.setAttribute("aria-pressed", "false");
+        showToast("Bookmark removed.");
+    } else {
+        bookmarks.add(link.href);
+        bookmarkToggle.classList.add("is-saved");
+        bookmarkToggle.setAttribute("aria-pressed", "true");
+        showToast("Document saved to bookmarks for this session.");
+    }
+}
+
+function syncManual() {
+    document.getElementById("sync-status").textContent = "Offline preview";
+    showToast("Sync service is not configured in this page.");
+}
+
+function logout() {
+    sessionStorage.removeItem("loggedInUser");
+    window.location.href = "role.html";
+}
+
+function showList() {
+    if (window.matchMedia("(max-width: 760px)").matches) {
+        toggleSidebar(true);
+    }
+    documentFilter.focus();
+}
+
+function printManual() {
+    manualFrame.contentWindow.print();
+}
+
+function searchManual() {
+    const shouldOpen = manualSearchPanel.hidden;
+    manualSearchPanel.hidden = !shouldOpen;
+    searchToggle.setAttribute("aria-expanded", String(shouldOpen));
+    if (shouldOpen) {
+        manualSearchInput.focus();
+    } else {
+        searchToggle.focus();
+    }
+}
+
+function findInManual() {
+    const search = manualSearchInput.value.trim();
+    if (!search) {
+        manualSearchInput.focus();
+        return;
+    }
+
+    try {
+        const found = manualFrame.contentWindow.find(search);
+        showToast(found ? "Match found in the document." : "No match found in this document.");
+    } catch (error) {
+        console.error("Could not search the current document:", error);
+        showToast("Search is unavailable for this document.");
+    }
+}
+
+function closeManualSearch() {
+    manualSearchPanel.hidden = true;
+    searchToggle.setAttribute("aria-expanded", "false");
+    searchToggle.focus();
+}
+
+function showFeedback() {
+    const feedback = prompt("Enter your feedback:");
+    if (feedback && feedback.trim()) {
+        showToast("Thank you for your feedback.");
+    }
+}
+
+function showWindchill() {
+    showToast("Windchill integration is not configured in this page.");
+}
+
+function navigateDocument(direction) {
+    const links = Array.from(documentLinks.querySelectorAll("a")).filter(function (link) {
+        return link.style.display !== "none";
+    });
+    if (links.length === 0) return;
+
+    const activeIndex = links.findIndex(function (link) {
+        return link.classList.contains("active");
+    });
+    const nextIndex = (activeIndex + direction + links.length) % links.length;
+    links[nextIndex].click();
+}
+
+function previousManual() {
+    navigateDocument(-1);
+}
+
+function nextManual() {
+    navigateDocument(1);
+}
+
+function toggleMenu(forceOpen) {
+    const shouldOpen = typeof forceOpen === "boolean"
+        ? forceOpen
+        : !profileMenu.classList.contains("is-open");
+    profileMenu.classList.toggle("is-open", shouldOpen);
+    profileMenuToggle.setAttribute("aria-expanded", String(shouldOpen));
+}
+
+function toggleSidebar(forceOpen) {
+    const sidebar = document.querySelector(".sidebar");
+    const shouldOpen = typeof forceOpen === "boolean"
+        ? forceOpen
+        : !sidebar.classList.contains("is-open");
+    sidebar.classList.toggle("is-open", shouldOpen);
+}
+
+function closeDocumentSuggestions() {
+    documentSuggestions.hidden = true;
+    documentFilter.setAttribute("aria-expanded", "false");
+    documentFilter.removeAttribute("aria-activedescendant");
+    workspaceSidebar.classList.remove("has-filter-query");
+    activeSuggestionIndex = -1;
+}
+
+function setActiveDocumentSuggestion(index) {
+    const options = Array.from(documentSuggestionList.querySelectorAll('[role="option"]'));
+    if (options.length === 0) return;
+
+    activeSuggestionIndex = (index + options.length) % options.length;
+    options.forEach(function (option, optionIndex) {
+        const isActive = optionIndex === activeSuggestionIndex;
+        option.classList.toggle("is-active", isActive);
+        option.setAttribute("aria-selected", String(isActive));
+    });
+
+    const activeOption = options[activeSuggestionIndex];
+    documentFilter.setAttribute("aria-activedescendant", activeOption.id);
+    activeOption.scrollIntoView({ block: "nearest" });
+}
+
+function updateDocumentSuggestions() {
+    const query = documentFilter.value.trim().toLowerCase();
+    documentFilter.removeAttribute("aria-activedescendant");
+    while (documentSuggestionList.firstChild) {
+        documentSuggestionList.removeChild(documentSuggestionList.firstChild);
+    }
+    activeSuggestionIndex = -1;
+
+    if (!query) {
+        documentSuggestionEmpty.hidden = true;
+        closeDocumentSuggestions();
+        return;
+    }
+
+    const matches = documentLinkOrder.map(function (link, index) {
+        const label = link.textContent.trim();
+        const normalizedLabel = label.toLowerCase();
+        const rank = normalizedLabel === query ? 0 : normalizedLabel.startsWith(query) ? 1 : 2;
+        return { link: link, label: label, normalizedLabel: normalizedLabel, rank: rank, index: index };
+    }).filter(function (item) {
+        return item.normalizedLabel.includes(query);
+    }).sort(function (a, b) {
+        return a.rank - b.rank || a.index - b.index;
+    });
+
+    matches.forEach(function (item, index) {
+        const option = document.createElement("button");
+        option.type = "button";
+        option.className = "sidebar-suggestion-option";
+        option.id = "document-suggestion-" + index;
+        option.setAttribute("role", "option");
+        option.setAttribute("aria-selected", "false");
+
+        const label = document.createElement("span");
+        const matchStart = item.normalizedLabel.indexOf(query);
+        const matchEnd = matchStart + query.length;
+        label.appendChild(document.createTextNode(item.label.slice(0, matchStart)));
+        const matchedText = document.createElement("mark");
+        matchedText.textContent = item.label.slice(matchStart, matchEnd);
+        label.appendChild(matchedText);
+        label.appendChild(document.createTextNode(item.label.slice(matchEnd)));
+
+        const openLabel = document.createElement("span");
+        openLabel.className = "sidebar-suggestion-open";
+        openLabel.textContent = "Open";
+        option.appendChild(label);
+        option.appendChild(openLabel);
+        option.addEventListener("click", function () {
+            documentFilter.value = "";
+            closeDocumentSuggestions();
+            item.link.click();
+        });
+        documentSuggestionList.appendChild(option);
+    });
+
+    documentSuggestionEmpty.hidden = matches.length > 0;
+    documentSuggestions.hidden = false;
+    documentFilter.setAttribute("aria-expanded", "true");
+    workspaceSidebar.classList.add("has-filter-query");
+}
+
+documentLinks.addEventListener("click", function (event) {
+    const link = event.target.closest("a");
+    if (!link) return;
+
+    closeGraphicPanel();
+    documentLinks.querySelectorAll("a").forEach(function (item) {
+        item.classList.remove("active");
+        item.removeAttribute("aria-current");
+    });
+    link.classList.add("active");
+    link.setAttribute("aria-current", "page");
+    document.getElementById("activeDocumentName").textContent = link.textContent.trim();
+    bookmarkToggle.classList.toggle("is-saved", bookmarks.has(link.href));
+    bookmarkToggle.setAttribute("aria-pressed", String(bookmarks.has(link.href)));
+    toggleSidebar(false);
+});
+
+documentFilter.addEventListener("input", function () {
+    updateDocumentSuggestions();
+});
+
+documentFilter.addEventListener("focus", function () {
+    if (documentFilter.value.trim()) {
+        updateDocumentSuggestions();
+    }
+});
+
+documentFilter.addEventListener("keydown", function (event) {
+    const options = documentSuggestionList.querySelectorAll('[role="option"]');
+
+    if (event.key === "ArrowDown" && !documentSuggestions.hidden) {
+        event.preventDefault();
+        setActiveDocumentSuggestion(activeSuggestionIndex + 1);
+    } else if (event.key === "ArrowUp" && !documentSuggestions.hidden) {
+        event.preventDefault();
+        const previousIndex = activeSuggestionIndex < 0
+            ? options.length - 1
+            : activeSuggestionIndex - 1;
+        setActiveDocumentSuggestion(previousIndex);
+    } else if (event.key === "Enter" && !documentSuggestions.hidden) {
+        const selectedOption = options[activeSuggestionIndex] || options[0];
+        if (selectedOption) {
+            event.preventDefault();
+            selectedOption.click();
+        }
+    } else if (event.key === "Escape" && !documentSuggestions.hidden) {
+        event.preventDefault();
+        event.stopPropagation();
+        closeDocumentSuggestions();
+    }
+});
+
+manualSearchInput.addEventListener("keydown", function (event) {
+    if (event.key === "Enter") {
+        findInManual();
+    } else if (event.key === "Escape") {
+        closeManualSearch();
+    }
+});
+
+document.addEventListener("click", function (event) {
+    if (!event.target.closest(".sidebar-search-wrap")) {
+        closeDocumentSuggestions();
+    }
+    if (!event.target.closest(".profile-container")) {
+        toggleMenu(false);
+    }
+});
+
+document.addEventListener("keydown", function (event) {
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        documentFilter.focus();
+    }
+
+    if (event.key === "Escape") {
+        toggleMenu(false);
+        toggleSidebar(false);
+        if (documentFilter.value) {
+            documentFilter.value = "";
+            documentFilter.dispatchEvent(new Event("input"));
+        }
+    }
+});
+
+manualFrame.addEventListener("load", function () {
+    document.getElementById("sync-status").textContent = "Document ready";
+    closeGraphicPanel();
+});
+
+manualFrame.addEventListener("load", function () {
+    try {
+        const iframeDoc = manualFrame.contentDocument || manualFrame.contentWindow.document;
+        iframeDoc.addEventListener("click", function (event) {
+            const link = event.target.closest("a");
+            if (!link) return;
+
+            const rawHref = link.getAttribute("href");
+            if (!rawHref) return;
+
+            const fileName = rawHref.split("/").pop().split("\\").pop();
+            const panel = document.getElementById("right-graphic-panel");
+            const img = document.getElementById("right-graphic-img");
+            const video = document.getElementById("right-graphic-video");
+            const title = document.getElementById("right-graphic-title");
+
+            if (/\.(png|jpg|jpeg|svg|gif)$/i.test(rawHref)) {
+                event.preventDefault();
+                video.pause();
+                video.removeAttribute("src");
+                video.load();
+                resetGraphicZoom();
+                video.style.display = "none";
+                img.src = "images/" + fileName;
+                img.style.display = "block";
+                title.textContent = link.textContent.trim() || "Figure Viewer";
+                panel.style.display = "flex";
+            } else if (/\.(mp4|webm|ogg|mov)$/i.test(rawHref)) {
+                event.preventDefault();
+                img.removeAttribute("src");
+                resetGraphicZoom();
+                img.style.display = "none";
+                video.src = "videos/" + fileName;
+                video.style.display = "block";
+                title.textContent = link.textContent.trim() || "Video Viewer";
+                panel.style.display = "flex";
+                video.play().catch(function (error) {
+                    console.error("Could not play the selected video:", error);
+                    showToast("This video could not be played.");
+                });
+            }
+        });
+    } catch (error) {
+        console.error("Iframe click handler could not be initialized:", error);
+    }
+});
+</script>
+
+</body>
+</html>
